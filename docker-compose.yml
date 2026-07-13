@@ -1,0 +1,38 @@
+
+services:
+  api:
+    container_name: cinereserve-api
+    build:
+      context: .
+      dockerfile: CineReserve.API/Dockerfile
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=cinereserve;Username=postgres;Password=Lucasdemelo1.
+
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17
+    container_name: cinereserve-postgres
+
+    environment:
+      POSTGRES_DB: CineReserve
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
